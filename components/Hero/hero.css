@@ -1,0 +1,44 @@
+.hero { position: relative; height: calc(var(--hero-len, 5) * 100svh); background: var(--c-bg); }
+@media (max-width: 767px) {
+  .hero { --hero-len: 4; }
+}
+.hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+.hero-fallback-wrap { position: absolute; inset: 0; }
+.hero-fallback,
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-fallback { object-fit: cover; object-position: 50% 45%; }
+.hero-canvas { display: block; opacity: 0; transition: opacity 0.8s ease; }
+.hero.is-gl .hero-canvas { opacity: 1; }
+/* 文字の可読性用。コピーと一緒に消える */
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.62) 45%, rgba(10, 10, 10, 0.1) 100%),
+    linear-gradient(0deg, rgba(10, 10, 10, 0.6) 0%, transparent 40%);
+}
+@media (max-width: 767px) {
+  .hero-shade { background: linear-gradient(0deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.5) 55%, rgba(10, 10, 10, 0.25) 100%); }
+}
+.hero-copy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6rem 1.5rem 5rem;
+}
+@media (min-width: 768px) { .hero-copy { padding-left: 2.5rem; padding-right: 2.5rem; } }
+/* 動きを減らす設定 / WebGL不可：①を静止表示、通常の1画面高 */
+.hero.is-static { height: 100svh; min-height: 36rem; }

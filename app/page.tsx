@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import Header from '@/components/Header'
+import Hero from '@/components/Hero/Hero'
 import Footer from '@/components/Footer'
 import WorkCard from '@/components/WorkCard'
 
@@ -15,7 +16,7 @@ export default function Home() {
       <Header />
       <main>
         {/* Hero */}
-        <section className="min-h-screen flex flex-col justify-center px-6 md:px-10 pt-24 pb-20">
+        <Hero>
           <div className="mx-auto w-full" style={{ maxWidth: 'var(--container-max)' }}>
             <p
               className="text-[11px] tracking-[0.3em] text-[var(--c-muted)] mb-8 fade-up fade-up-1"
@@ -60,7 +61,7 @@ export default function Home() {
               最短7日納品 / LIGHTHOUSE 95+ / AI検索（AIAO）対応
             </p>
           </div>
-        </section>
+        </Hero>
 
         {/* Works Preview */}
         <section
